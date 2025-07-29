@@ -21,7 +21,12 @@ const HelloWorldIntentHandler = {
             && Alexa.getIntentName(handlerInput.requestEnvelope) === 'HelloWorldIntent';
     },
     handle(handlerInput) {
-        const speakOutput = 'Hello World!';
+        const speakOutput = `<speak>
+            <voice name="Mizuki">
+                こんにちは！私の名前は双葉アイ、よろしくね！
+            </voice>
+        </speak>`;
+        
         return handlerInput.responseBuilder
             .speak(speakOutput)
             //.reprompt('add a reprompt if you want to keep the session open for the user to respond')
