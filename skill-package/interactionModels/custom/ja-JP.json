@@ -1,31 +1,36 @@
 {
     "interactionModel": {
         "languageModel": {
-            "invocationName": "hello world",
+            "invocationName": "ふたばアイ",
             "intents": [
                 {
                     "name": "AMAZON.CancelIntent",
-                    "samples": []
+                    "samples": [
+                        "キャンセル"
+                    ]
                 },
                 {
                     "name": "AMAZON.HelpIntent",
-                    "samples": []
+                    "samples": [
+                        "ヘルプ",
+                        "使い方を教えて"
+                    ]
                 },
                 {
                     "name": "AMAZON.StopIntent",
-                    "samples": []
+                    "samples": [
+                        "終了",
+                        "終了して",
+                        "ありがとう",
+                        "ばいばい",
+                        "じゃあね"
+                    ]
                 },
                 {
                     "name": "HelloWorldIntent",
                     "slots": [],
                     "samples": [
-                        "hello",
-                        "how are you",
-                        "say hi world",
-                        "say hi",
-                        "hi",
-                        "say hello world",
-                        "say hello"
+                        "こんにちは"
                     ]
                 },
                 {
@@ -33,8 +38,8 @@
                     "samples": []
                 },
                 {
-                  "name": "AMAZON.FallbackIntent",
-                  "samples": []
+                    "name": "AMAZON.FallbackIntent",
+                    "samples": []
                 }
             ],
             "types": []

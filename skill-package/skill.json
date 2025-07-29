@@ -2,21 +2,23 @@
   "manifest": {
     "publishingInformation": {
       "locales": {
-        "en-US": {
-          "summary": "Sample Short Description",
+        "ja-JP": {
+          "summary": "AI美少女「双葉アイ」と会話ができます。",
           "examplePhrases": [
-            "Alexa open hello world",
-            "hello",
-            "help"
+            "Alexa、双葉アイ",
+            "アイ、好きな食べ物はなに？",
+            "アイ、休日は何をしてる？"
           ],
           "name": "futaba-ai",
-          "description": "Sample Full Description"
+          "description": "AI美少女「双葉アイ」と会話ができます。「Alexa、双葉アイ」でスキルを開始してから、「アイ、好きな食べ物はなに？」のように話しかけてみてください。"
         }
       },
       "isAvailableWorldwide": true,
       "testingInstructions": "Sample Testing Instructions.",
-      "category": "KNOWLEDGE_AND_TRIVIA",
-      "distributionCountries": []
+      "category": "COMMUNICATION",
+      "distributionCountries": [
+        "JP"
+      ]
     },
     "apis": {
       "custom": {
