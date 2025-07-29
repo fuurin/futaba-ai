@@ -1,7 +1,7 @@
 // This sample demonstrates handling intents from an Alexa skill using the Alexa Skills Kit SDK (v2).
 // Please visit https://alexa.design/cookbook for additional examples on implementing slots, dialog management,
 // session persistence, api calls, and more.
-const Alexa = require('ask-sdk-core');
+import Alexa from 'ask-sdk-core';
 
 const LaunchRequestHandler = {
     canHandle(handlerInput) {
@@ -22,9 +22,9 @@ const HelloWorldIntentHandler = {
     },
     handle(handlerInput) {
         const speakOutput = `<speak>
-            <voice name="Mizuki">
+            <amazon:emotion name="excited" intensity="high">
                 こんにちは！私の名前は双葉アイ、よろしくね！
-            </voice>
+            </amazon:emotion>
         </speak>`;
         
         return handlerInput.responseBuilder
@@ -136,17 +136,22 @@ const ErrorHandler = {
 // The SkillBuilder acts as the entry point for your skill, routing all request and response
 // payloads to the handlers above. Make sure any new handlers or interceptors you've
 // defined are included below. The order matters - they're processed top to bottom.
-exports.handler = Alexa.SkillBuilders.custom()
-    .addRequestHandlers(
-        LaunchRequestHandler,
-        HelloWorldIntentHandler,
-        HelpIntentHandler,
-        CancelAndStopIntentHandler,
-        FallbackIntentHandler,
-        SessionEndedRequestHandler,
-        IntentReflectorHandler, // make sure IntentReflectorHandler is last so it doesn't override your custom intent handlers
-        ) 
-    .addErrorHandlers(
-        ErrorHandler,
+export const handler = async (event, context) => {
+    const skill = Alexa.SkillBuilders
+        .custom()
+        .addRequestHandlers(
+            LaunchRequestHandler,
+            HelloWorldIntentHandler,
+            HelpIntentHandler,
+            CancelAndStopIntentHandler,
+            FallbackIntentHandler,
+            SessionEndedRequestHandler,
+            IntentReflectorHandler, // make sure IntentReflectorHandler is last so it doesn't override your custom intent handlers
         )
-    .lambda();
+        .addErrorHandlers(
+            ErrorHandler,
+        )
+        .create();
+    
+    return skill.invoke(event, context);
+};
