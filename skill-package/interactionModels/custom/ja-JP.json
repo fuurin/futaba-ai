@@ -1,7 +1,7 @@
 {
     "interactionModel": {
         "languageModel": {
-            "invocationName": "ふたばアイ",
+            "invocationName": "双葉トーク",
             "intents": [
                 {
                     "name": "AMAZON.CancelIntent",

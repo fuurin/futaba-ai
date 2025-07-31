@@ -23,7 +23,7 @@ const HelloWorldIntentHandler = {
     handle(handlerInput) {
         const speakOutput = `<speak>
             <amazon:emotion name="excited" intensity="high">
-                こんにちは！私の名前は双葉アイ、よろしくね！
+                こんにちは！私の名前は「双葉アイ」。よろしくね！
             </amazon:emotion>
         </speak>`;
         

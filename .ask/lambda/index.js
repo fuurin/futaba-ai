@@ -23,7 +23,7 @@ const HelloWorldIntentHandler = {
     handle(handlerInput) {
         const speakOutput = `<speak>
             <amazon:emotion name="excited" intensity="high">
-                こんにちは！私の名前は双葉アイ、よろしくね！
+                こんにちは！私の名前は「双葉アイ」。よろしくね！
             </amazon:emotion>
         </speak>`;
         
@@ -137,7 +137,8 @@ const ErrorHandler = {
 // payloads to the handlers above. Make sure any new handlers or interceptors you've
 // defined are included below. The order matters - they're processed top to bottom.
 export const handler = async (event, context) => {
-    const skillFunction = Alexa.SkillBuilders.custom()
+    const skill = Alexa.SkillBuilders
+        .custom()
         .addRequestHandlers(
             LaunchRequestHandler,
             HelloWorldIntentHandler,
@@ -146,11 +147,11 @@ export const handler = async (event, context) => {
             FallbackIntentHandler,
             SessionEndedRequestHandler,
             IntentReflectorHandler, // make sure IntentReflectorHandler is last so it doesn't override your custom intent handlers
-            ) 
+        )
         .addErrorHandlers(
             ErrorHandler,
-            )
+        )
         .create();
     
-    return skillFunction.invoke(event, context);
+    return skill.invoke(event, context);
 };

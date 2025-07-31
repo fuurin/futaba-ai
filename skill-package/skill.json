@@ -5,26 +5,41 @@
         "ja-JP": {
           "summary": "AI美少女「双葉アイ」と会話ができます。",
           "examplePhrases": [
-            "Alexa、双葉アイ",
+            "Alexa、双葉トークを開いて",
             "アイ、好きな食べ物はなに？",
             "アイ、休日は何をしてる？"
           ],
-          "name": "futaba-ai",
-          "description": "AI美少女「双葉アイ」と会話ができます。「Alexa、双葉アイ」でスキルを開始してから、「アイ、好きな食べ物はなに？」のように話しかけてみてください。"
+          "name": "双葉トーク",
+          "description": "AI美少女「双葉アイ」と会話ができます。「Alexa、双葉トークを開いて」でスキルを開始してから、「アイ、好きな食べ物はなに？」のように話しかけてみてください。"
         }
       },
       "isAvailableWorldwide": true,
       "testingInstructions": "Sample Testing Instructions.",
       "category": "COMMUNICATION",
       "distributionCountries": [
-        "jp"
+        "JP"
       ]
     },
     "apis": {
       "custom": {
         "endpoint": {
           "uri": "arn:aws:lambda:ap-northeast-1:051343648336:function:ask-futaba-ai-default-skillStac-AlexaSkillFunction-Cyq28Rb2TddC"
-        }
+        },
+        "interfaces": [
+          {
+            "type": "ALEXA_PRESENTATION_APL",
+            "supportedViewports": [
+              {
+                "mode": "HUB",
+                "shape": "RECTANGLE",
+                "minHeight": 100,
+                "maxHeight": 599,
+                "minWidth": 960,
+                "maxWidth": 1279
+              }
+            ]
+          }
+        ]
       }
     },
     "manifestVersion": "1.0"

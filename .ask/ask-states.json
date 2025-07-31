@@ -24,17 +24,17 @@
       },
       "deploymentStatus": "COMPLETE",
       "skillMetadata": {
-        "lastImportId": "amzn1.ask-package.import.798f2bfa-cd61-4de7-a848-6ed910dbd0cb",
-        "lastImportTimestamp": "2025-07-29T06:31:33.333Z",
-        "lastDeployHash": "DPYf7l2MKNSSFe+cG5Gn85/zAF8=",
+        "lastImportId": "amzn1.ask-package.import.6baa9a23-ee67-435d-9cdb-be8547ddabf9",
+        "lastImportTimestamp": "2025-07-29T12:25:53.965Z",
+        "lastDeployHash": "o3GeAfaVcTMifKc8ubPrBaCTI1s=",
         "lastDeployType": "interaction-model"
       },
       "skillId": "amzn1.ask.skill.1b6a2e5b-cdd9-44aa-874e-1033d5ee88ac",
       "code": {
         "default": {
-          "lastDeployHash": "O4f+uPf6DUvJobtC+BnBKBI5KTs="
+          "lastDeployHash": "JOFXKQUxJc94T7Xhf6WQp/5UM14="
         },
-        "lastDeployTimestamp": "2025-07-29T07:03:05.202Z"
+        "lastDeployTimestamp": "2025-07-29T12:27:09.384Z"
       }
     }
   }
