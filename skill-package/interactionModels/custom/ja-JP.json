@@ -27,10 +27,18 @@
                     ]
                 },
                 {
-                    "name": "HelloWorldIntent",
-                    "slots": [],
+                    "slots": [
+                        {
+                        "name": "message",
+                        "type": "AMAZON.SearchQuery"
+                        }
+                    ],
+                    "name": "TalkIntent",
                     "samples": [
-                        "こんにちは"
+                        "アイ {message}",
+                        "{message} アイ",
+                        "愛 {message}",
+                        "{message} 愛"
                     ]
                 },
                 {
