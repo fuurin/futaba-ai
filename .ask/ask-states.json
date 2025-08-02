@@ -32,9 +32,9 @@
       "skillId": "amzn1.ask.skill.1b6a2e5b-cdd9-44aa-874e-1033d5ee88ac",
       "code": {
         "default": {
-          "lastDeployHash": "9yNoaKCXva2SAFgAhMsYL4dN7hc="
+          "lastDeployHash": "HItPak/fkCTHQI1ttGCZ/9Uz4Og="
         },
-        "lastDeployTimestamp": "2025-08-01T15:02:53.106Z"
+        "lastDeployTimestamp": "2025-08-02T08:49:59.525Z"
       }
     }
   }
