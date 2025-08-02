@@ -3,7 +3,7 @@
 // session persistence, api calls, and more.
 import Alexa from 'ask-sdk-core';
 
-function messageWithEmotion(message, { emotion = "exited", intensity = "high" }) {
+function messageWithEmotion(message, emotion = "exited", intensity = "high") {
     return `<speak>
         <amazon:emotion name="${emotion}" intensity="${intensity}">
             ${message}

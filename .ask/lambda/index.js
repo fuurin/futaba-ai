@@ -16,11 +16,13 @@ const LaunchRequestHandler = {
         return Alexa.getRequestType(handlerInput.requestEnvelope) === 'LaunchRequest';
     },
     handle(handlerInput) {
-        const speakOutput = messageWithEmotion("こんにちは！私の名前は「双葉アイ」。よろしくね！");
+        const speakOutput = messageWithEmotion(
+            "こんにちは！私の名前は「双葉アイ」。よろしくね！ アイ、好きな食べ物はなに？ のように話しかけてみてね！"
+        );
         
         return handlerInput.responseBuilder
             .speak(speakOutput)
-            //.reprompt('add a reprompt if you want to keep the session open for the user to respond')
+            .reprompt(speakOutput)
             .getResponse();
     }
 };
@@ -66,7 +68,7 @@ const TalkIntentHandler = {
         // geminiの返答を発話する。repromptで、次の入力がないとき、次の発話を促す。
         return handlerInput.responseBuilder
             .speak(message)
-            // .reprompt('続けて話しかけることもできます。終了する場合は、終了と言ってください。')
+            .reprompt('続けて話しかけることもできるよ。終了するときは、「ばいばい」と言ってね。')
             // .withShouldEndSession(false)
             .getResponse();
     }
@@ -78,7 +80,9 @@ const HelpIntentHandler = {
             && Alexa.getIntentName(handlerInput.requestEnvelope) === 'AMAZON.HelpIntent';
     },
     handle(handlerInput) {
-        const speakOutput = messageWithEmotion("AI美少女「双葉アイ」とお話しましょう！ アイ、好きな食べ物はなに？ のように話しかけてみてください。");
+        const speakOutput = messageWithEmotion(
+            "AI美少女「双葉アイ」とお話しよう！ アイ、好きな食べ物はなに？ のように話しかけてみてね！"
+        );
 
         return handlerInput.responseBuilder
             .speak(speakOutput)
