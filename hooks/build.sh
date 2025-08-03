@@ -27,3 +27,8 @@ zip -q \
     "node_modules/typescript/**" \
     "node_modules/**/docs/**" \
     "node_modules/**/test/**"
+
+# zipファイルを作成してもDeploy Skill Infrastructureフェーズで反映してくれないことがあるので、直接更新する
+cp ./deploy/build.zip ../.ask/lambda/deploy/build.zip
+
+echo "Build completed. Output file: lambda/deploy/build.zip"

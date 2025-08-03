@@ -5,6 +5,10 @@ export function isRequestType(handlerInput: HandlerInput, type: string) {
   return getRequestType(handlerInput.requestEnvelope) === type
 }
 
+export function isIntentRequestType(handlerInput: HandlerInput) {
+  return isRequestType(handlerInput, "IntentRequest")
+}
+
 export function isIntentName(
   handlerInput: HandlerInput,
   name: string | string[],
