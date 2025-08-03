@@ -1,3 +1,6 @@
-node_modules/
-.ask/lambda
+.ask
 .DS_Store
+lambda/.tsbuildInfo
+lambda/dist/
+lambda/deploy/build.zip
+lambda/node_modules/
