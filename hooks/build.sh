@@ -11,12 +11,10 @@ npm run predeproy-process
 # 
 # lambda上ではaws-sdkはデフォルトで使えるのでnode_modulesから除外
 # その他不要なパッケージやdocs、testを除外
-zip -q \
-  -r \
-    ./deploy/build.zip \
-    dist \
-    node_modules \
-    package.json \
+zip -q -r ./deploy/build.zip \
+  dist \
+  node_modules \
+  package.json \
   -x \
     "*.DS_Store" \
     "node_modules/@biome/**" \

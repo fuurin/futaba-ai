@@ -35,10 +35,10 @@
                     ],
                     "name": "TalkIntent",
                     "samples": [
-                        "アイ {message}",
-                        "{message} アイ",
-                        "愛 {message}",
-                        "{message} 愛"
+                        "アイちゃん {message}",
+                        "{message} アイちゃん",
+                        "愛ちゃん {message}",
+                        "{message} 愛ちゃん"
                     ]
                 },
                 {
