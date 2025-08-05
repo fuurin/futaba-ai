@@ -1,15 +1,25 @@
 import { S3 } from "aws-sdk"
+import {
+  ASSETS_BUCKET_NAME,
+  IMAGE_ASSET_FOLDER_NAME,
+  PRESIGNED_URL_EXPIRE_SECONDS,
+} from "@/constants/s3"
 
-const EXPIRE_SECONDS = 60 * 1 // seconds
-const s3SigV4Client = new S3({ signatureVersion: "v4" })
-
-export const getS3PreSignedUrl = (s3ObjectKey: string) => {
-  const bucketName = process.env.S3_PERSISTENCE_BUCKET
-  const s3PreSignedUrl = s3SigV4Client.getSignedUrl("getObject", {
+export const getS3PreSignedUrl = (bucketName: string, objectKey: string) => {
+  const s3 = new S3({ signatureVersion: "v4" })
+  const s3PreSignedUrl = s3.getSignedUrl("getObject", {
     Bucket: bucketName,
-    Key: s3ObjectKey,
-    Expires: EXPIRE_SECONDS,
+    Key: objectKey,
+    Expires: PRESIGNED_URL_EXPIRE_SECONDS,
   })
-  console.log(`Util.s3PreSignedUrl: ${s3ObjectKey} URL ${s3PreSignedUrl}`)
+  console.log(`Util.s3PreSignedUrl: ${objectKey} URL ${s3PreSignedUrl}`)
+
   return s3PreSignedUrl
+}
+
+export const getS3PresignedImageAssetUrl = (fileName: string) => {
+  return getS3PreSignedUrl(
+    ASSETS_BUCKET_NAME,
+    `${IMAGE_ASSET_FOLDER_NAME}/${fileName}`,
+  )
 }

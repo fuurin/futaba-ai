@@ -30,3 +30,7 @@ zip -q -r ./deploy/build.zip \
 cp ./deploy/build.zip ../.ask/lambda/deploy/build.zip
 
 echo "Build completed. Output file: lambda/deploy/build.zip"
+
+$(dirname "$0")/../hooks/s3_assets_sync.sh
+
+echo "Assets sync completed."

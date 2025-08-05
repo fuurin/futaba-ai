@@ -12,6 +12,9 @@ Parameters:
     Type: String
   CodeVersion:
     Type: String
+  AssetsBucketName:
+    Type: String
+    Default: ask-futaba-ai-assets
 Resources:
   AlexaSkillIAMRole:
     Type: AWS::IAM::Role
@@ -35,6 +38,13 @@ Resources:
                 Action:
                   - logs:*
                 Resource: arn:aws:logs:*:*:*
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                Resource:
+                  !Sub
+                    - "${BucketARN}/*"
+                    - BucketARN: !GetAtt AssetsBucket.Arn
   AlexaSkillFunction:
     Type: AWS::Lambda::Function
     Properties:
@@ -66,6 +76,15 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${AlexaSkillFunction}
       RetentionInDays: 14
+  AssetsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref AssetsBucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
 Outputs:
   SkillEndpoint:
     Description: LambdaARN for the regional endpoint
