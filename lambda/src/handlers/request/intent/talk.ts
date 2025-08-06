@@ -1,9 +1,13 @@
-import { Type } from "@google/genai"
 import type { HandlerInput } from "ask-sdk-core"
 import * as GEMINI_CONFIG from "@/constants/gemini"
-// import * as S3_CONFIG from "@/constants/s3"
+import { TALK_CONTENTS_KEY } from "@/constants/sessionAttributeKeys"
 import { REPROMPT_SPEECH } from "@/constants/speeches"
-// import { isSupportAPL, renderAPL } from "@/utils/apl"
+import { renderTalkAplIfSupported } from "@/modules/aplRenderer"
+import {
+  GEMINI_TALK_CONTENT_WITH_EMOTION_RESPONSE_SCHEMA,
+  type GeminiTalkContentWithEmotionResponse,
+  type TalkContentWithEmotion,
+} from "@/modules/talkContentWithEmotion"
 import {
   getSessionAttribute,
   getSlotValue,
@@ -11,37 +15,11 @@ import {
   isIntentRequestType,
   setSessionAttribute,
 } from "@/utils/ask"
-import { GeminiClient, type TalkContent } from "@/utils/gemini"
-// import { S3Client } from "@/utils/s3"
+import { GeminiClient } from "@/utils/gemini"
 import { getSSMParameter } from "@/utils/ssm"
-import {
-  type Emotion,
-  emotions,
-  type Intensity,
-  intensities,
-  speechWithEmotion,
-} from "@/utils/ssml"
+import { speechWithEmotion } from "@/utils/ssml"
 
-type TalkContentWithEmotion = TalkContent & {
-  emotion?: Emotion
-  intensity?: Intensity
-}
-
-type GeminiTalkResponse = {
-  message: string
-  emotion: Emotion
-  intensity: Intensity
-}
-
-const geminiTalkResponseSchema = {
-  type: "object",
-  properties: {
-    message: { type: Type.STRING },
-    emotion: { type: Type.STRING, enum: emotions },
-    intensity: { type: Type.STRING, enum: intensities },
-  },
-}
-const geminitTalkContentsKey = "talkContents"
+const MESSAGE_INTENT_SLOT_NAME = "message"
 
 const getGeminiClient = async () => {
   const apiKey = await getSSMParameter(GEMINI_CONFIG.API_SSM_PARAMETER_NAME)
@@ -59,24 +37,6 @@ const getGeminiClient = async () => {
   })
 }
 
-// const showTalkApl = (
-//   handlerInput: HandlerInput,
-//   talkContents: TalkContentWithEmotion[],
-// ) => {
-//   const s3Client = new S3Client({
-//     assetsBucketName: S3_CONFIG.ASSETS_BUCKET_NAME,
-//     imageAssetFolderName: S3_CONFIG.IMAGE_ASSET_FOLDER_NAME,
-//     presignedUrlExpireSeconds: S3_CONFIG.SIGNED_URL_EXPIRE_SECONDS,
-//   })
-//   renderAPL(handlerInput, "talk", talkApl, {
-//     properties: {
-//       talkContents: talkContents,
-//       backgroundImageUrl: s3Client.getSignedImageAssetUrl("background.jpg"),
-//       faceImageUrl: s3Client.getSignedImageAssetUrl("face.png")
-//     },
-//   })
-// }
-
 export default {
   canHandle(handlerInput: HandlerInput) {
     return (
@@ -89,15 +49,15 @@ export default {
     const geminiClient = await getGeminiClient()
 
     // intentのmessageスロットから次のメッセージを取得
-    const message = getSlotValue(handlerInput, "message")
+    const message = getSlotValue(handlerInput, MESSAGE_INTENT_SLOT_NAME)
     console.log(`message slot: ${message}`)
 
     // session attibutesから会話履歴を取得
     const talkContents = (getSessionAttribute(
       handlerInput,
-      geminitTalkContentsKey,
+      TALK_CONTENTS_KEY,
     ) || []) as TalkContentWithEmotion[]
-    console.log(`session talk contents: ${talkContents}`)
+    // console.log(`session talk contents: ${talkContents}`)
 
     // 会話履歴にメッセージを追加
     talkContents.push({ role: "user", message })
@@ -105,7 +65,7 @@ export default {
     // geminiにこれまでの会話を渡して次の返答を得る
     const geminiResponseJson = await geminiClient.talkToGemini({
       talkContents,
-      responseSchema: geminiTalkResponseSchema,
+      responseSchema: GEMINI_TALK_CONTENT_WITH_EMOTION_RESPONSE_SCHEMA,
     })
     console.log(`gemini response: ${geminiResponseJson}`)
 
@@ -114,16 +74,16 @@ export default {
     }
 
     // 会話履歴にgeminiの返答を追加してsession attibutesに保存
-    const geminiResponse = JSON.parse(geminiResponseJson) as GeminiTalkResponse
+    const geminiResponse = JSON.parse(
+      geminiResponseJson,
+    ) as GeminiTalkContentWithEmotionResponse
     talkContents.push({ role: "model", ...geminiResponse })
-    setSessionAttribute(handlerInput, geminitTalkContentsKey, talkContents)
+    setSessionAttribute(handlerInput, TALK_CONTENTS_KEY, talkContents)
 
     // ディスプレイ表示に対応している場合は、aplに会話履歴を渡してやり取りを表示する
-    // if (isSupportAPL(handlerInput)) {
-    //   showTalkApl(handlerInput, talkContents)
-    // }
+    renderTalkAplIfSupported(handlerInput, talkContents)
 
-    // geminiの返答を発話する。repromptで次の発話が得られない場合は、次の発話を促す。
+    // geminiの返答を発話する。次の発話が得られない場合は、repromptで次の発話を促す。
     return handlerInput.responseBuilder
       .speak(
         speechWithEmotion(

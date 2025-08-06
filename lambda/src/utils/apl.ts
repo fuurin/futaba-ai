@@ -18,3 +18,16 @@ export const renderAPL = (
     datasources: datasources,
   })
 }
+
+export const renderAplIfSupported = (
+  handlerInput: HandlerInput,
+  token: string,
+  document?: { [key: string]: unknown },
+  datasources?: { [key: string]: unknown },
+) => {
+  if (!isSupportAPL(handlerInput)) {
+    return
+  }
+
+  renderAPL(handlerInput, token, document, datasources)
+}
