@@ -7,7 +7,7 @@
       },
       "code": {
         "default": {
-          "src": "./lambda/deploy"
+          "src": "./lambda/dist"
         }
       },
       "skillInfrastructure": {
