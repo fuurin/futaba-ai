@@ -37,3 +37,20 @@ export function getSlotValue(handlerInput: HandlerInput, slotName: string) {
 
   return slotValue
 }
+
+export function getSessionAttribute(
+  handlerInput: HandlerInput,
+  key: string,
+): unknown {
+  return handlerInput.attributesManager.getSessionAttributes()[key]
+}
+
+export function setSessionAttribute(
+  handlerInput: HandlerInput,
+  key: string,
+  value: unknown,
+) {
+  const attributes = handlerInput.attributesManager.getSessionAttributes()
+  attributes[key] = value
+  handlerInput.attributesManager.setSessionAttributes(attributes)
+}

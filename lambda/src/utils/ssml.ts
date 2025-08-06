@@ -1,7 +1,10 @@
-type Emotion = "excited" | "disappointed"
-type Intensity = "low" | "medium" | "high"
+export const emotions = ["excited", "disappointed"]
+export const intensities = ["low", "medium", "high"]
 
-export function messageWithEmotion(
+export type Emotion = (typeof emotions)[number]
+export type Intensity = (typeof intensities)[number]
+
+export function speechWithEmotion(
   message: string,
   emotion: Emotion = "excited",
   intensity: Intensity = "high",

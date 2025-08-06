@@ -4,3 +4,4 @@ lambda/.tsbuildInfo
 lambda/dist/
 lambda/deploy/build.zip
 lambda/node_modules/
+test.env

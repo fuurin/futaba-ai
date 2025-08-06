@@ -1,5 +1,5 @@
 import type { HandlerInput } from "ask-sdk-core"
-import speakOutputs from "@/constants/speakOutputs"
+import { FALLBACK_SPEECH } from "@/constants/speeches"
 import { isIntentName, isIntentRequestType } from "@/utils/ask"
 
 /* *
@@ -15,10 +15,9 @@ export default {
     )
   },
   handle(handlerInput: HandlerInput) {
-    const speakOutput = speakOutputs.fallback
     return handlerInput.responseBuilder
-      .speak(speakOutput)
-      .reprompt(speakOutput)
+      .speak(FALLBACK_SPEECH)
+      .reprompt(FALLBACK_SPEECH)
       .getResponse()
   },
 }

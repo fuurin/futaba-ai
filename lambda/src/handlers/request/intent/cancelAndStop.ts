@@ -1,7 +1,7 @@
 import type { HandlerInput } from "ask-sdk-core"
-import speakOutputs from "@/constants/speakOutputs"
+import { BYE_SPEECH } from "@/constants/speeches"
 import { isIntentName, isIntentRequestType } from "@/utils/ask"
-import { messageWithEmotion } from "@/utils/ssml"
+import { speechWithEmotion } from "@/utils/ssml"
 
 export default {
   canHandle(handlerInput: HandlerInput) {
@@ -12,7 +12,7 @@ export default {
   },
   handle(handlerInput: HandlerInput) {
     return handlerInput.responseBuilder
-      .speak(messageWithEmotion(speakOutputs.bye))
+      .speak(speechWithEmotion(BYE_SPEECH))
       .getResponse()
   },
 }

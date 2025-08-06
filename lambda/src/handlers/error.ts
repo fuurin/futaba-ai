@@ -1,5 +1,5 @@
 import type { HandlerInput } from "ask-sdk-core"
-import speakOutputs from "@/constants/speakOutputs"
+import { ERROR_SPEECH } from "@/constants/speeches"
 
 // Generic error handling to capture any syntax or routing errors. If you receive an error
 // stating the request handler chain is not found, you have not implemented a handler for
@@ -10,11 +10,7 @@ export default {
   },
   handle(handlerInput: HandlerInput, error: Error) {
     console.error(`~~~~ Error handled: ${error}`)
-    const speakOutput = speakOutputs.error
 
-    return handlerInput.responseBuilder
-      .speak(speakOutput)
-      .reprompt(speakOutput)
-      .getResponse()
+    return handlerInput.responseBuilder.speak(ERROR_SPEECH).getResponse()
   },
 }

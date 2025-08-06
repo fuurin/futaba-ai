@@ -1,7 +1,7 @@
 import type { HandlerInput } from "ask-sdk-core"
-import speakOutputs from "@/constants/speakOutputs"
+import { HELP_SPEECH } from "@/constants/speeches"
 import { isIntentName, isIntentRequestType } from "@/utils/ask"
-import { messageWithEmotion } from "@/utils/ssml"
+import { speechWithEmotion } from "@/utils/ssml"
 
 export default {
   canHandle(handlerInput: HandlerInput) {
@@ -11,7 +11,7 @@ export default {
     )
   },
   handle(handlerInput: HandlerInput) {
-    const speakOutput = messageWithEmotion(speakOutputs.help)
+    const speakOutput = speechWithEmotion(HELP_SPEECH)
     return handlerInput.responseBuilder
       .speak(speakOutput)
       .reprompt(speakOutput)
