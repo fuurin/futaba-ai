@@ -29,12 +29,15 @@
             "type": "Text",
             "text": "アイちゃん、<br>好きな食べ物はなに？<br>のように<br>話しかけてみてね！",
             "color": "#f6f6f6",
-            "fontSize": "24dp",
+            "fontSize": "32dp",
             "fontWeight": "bold",
+            "shadowColor": "#666666",
+            "shadowHorizontalOffset": "2dp",
+            "shadowVerticalOffset": "2dp",
             "textAlign": "left",
             "position": "absolute",
-            "top": "255dp",
-            "left": "158dp"
+            "top": "270dp",
+            "left": "110dp"
           }
         ]
       }
