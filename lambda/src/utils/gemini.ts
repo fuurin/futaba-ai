@@ -1,8 +1,8 @@
 import { type Content, GoogleGenAI } from "@google/genai"
 
-export type TalkRole = "user" | "model"
-export type TalkContent = {
-  role: TalkRole
+export type GeminiTalkRole = "user" | "model"
+export type GeminiTalkContent = {
+  role: GeminiTalkRole
   message: string
 }
 
@@ -28,7 +28,7 @@ export class GeminiClient {
     this.contextPrompt = contextPrompt
   }
 
-  private convertTalkContent(talkContent: TalkContent): Content {
+  private convertTalkContent(talkContent: GeminiTalkContent): Content {
     return {
       role: talkContent.role,
       parts: [{ text: talkContent.message }],
@@ -36,7 +36,7 @@ export class GeminiClient {
   }
 
   async talkToGemini(params: {
-    talkContents: TalkContent[]
+    talkContents: GeminiTalkContent[]
     responseSchema?: unknown
   }) {
     const { talkContents, responseSchema } = params

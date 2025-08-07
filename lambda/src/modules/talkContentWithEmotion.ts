@@ -1,5 +1,5 @@
 import { Type } from "@google/genai"
-import type { TalkContent } from "@/utils/gemini"
+import type { GeminiTalkContent } from "@/utils/gemini"
 import {
   type Emotion,
   emotions,
@@ -7,7 +7,7 @@ import {
   intensities,
 } from "@/utils/ssml"
 
-export type TalkContentWithEmotion = TalkContent & {
+export type TalkContentWithEmotion = GeminiTalkContent & {
   emotion?: Emotion
   intensity?: Intensity
 }
