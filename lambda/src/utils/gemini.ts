@@ -35,7 +35,7 @@ export class GeminiClient {
     }
   }
 
-  async talkToGemini(params: {
+  async talk(params: {
     talkContents: GeminiTalkContent[]
     responseSchema?: unknown
   }) {
@@ -63,6 +63,16 @@ export class GeminiClient {
       },
     })
 
-    return response.text
+    const responseText = response.text
+
+    if (!responseText) {
+      return null
+    }
+
+    if (responseSchema) {
+      return JSON.parse(responseText)
+    } else {
+      return responseText
+    }
   }
 }

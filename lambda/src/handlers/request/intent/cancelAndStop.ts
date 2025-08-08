@@ -2,7 +2,7 @@ import type { HandlerInput } from "ask-sdk-core"
 import { TALK_CONTENTS_KEY } from "@/constants/sessionAttributeKeys"
 import { BYE_SPEECH } from "@/constants/speeches"
 import { renderTalkAplIfSupported } from "@/modules/aplRenderer"
-import type { TalkContentWithEmotion } from "@/modules/talkContentWithEmotion"
+import { aiRoleName, type TalkContentWithEmotion } from "@/modules/talkClient"
 import {
   getSessionAttribute,
   isIntentName,
@@ -23,7 +23,7 @@ export default {
       handlerInput,
       TALK_CONTENTS_KEY,
     ) || []) as TalkContentWithEmotion[]
-    talkContents.push({ role: "model", message: BYE_SPEECH })
+    talkContents.push({ role: aiRoleName, message: BYE_SPEECH })
 
     // ディスプレイ表示に対応している場合は、aplに会話履歴を渡してやり取りを表示する
     renderTalkAplIfSupported(handlerInput, talkContents)

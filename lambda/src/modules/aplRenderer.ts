@@ -2,7 +2,7 @@ import type { HandlerInput } from "ask-sdk-core"
 import launchApl from "@/apls/launch.json"
 import talkApl from "@/apls/talk.json"
 import * as S3_CONFIG from "@/constants/s3"
-import type { TalkContentWithEmotion } from "@/modules/talkContentWithEmotion"
+import type { TalkContentWithEmotion } from "@/modules/talkClient"
 import { renderAplIfSupported } from "@/utils/apl"
 import { S3Client } from "@/utils/s3"
 
