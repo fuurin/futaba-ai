@@ -40,7 +40,9 @@
                         "愛ちゃん {message}",
                         "{message} 愛ちゃん",
                         "{message} と送って",
+                        "{message} って送って",
                         "{message} と送信して",
+                        "{message} って送信して",
                         "{message} と送信"
                     ]
                 },
