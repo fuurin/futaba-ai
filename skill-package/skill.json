@@ -6,14 +6,15 @@
           "summary": "AI美少女「双葉アイ」と会話ができます。",
           "examplePhrases": [
             "Alexa、双葉トークを開いて",
+            "Alexa、双葉トークでこんにちはと送信",
             "アイちゃん、好きな食べ物はなに？",
-            "アイちゃん、休日は何をしてる？"
+            "休日は何をしてる？アイちゃん"
           ],
           "name": "双葉トーク",
           "description": "AI美少女「双葉アイ」と会話ができます。「Alexa、双葉トークを開いて」でスキルを開始してから、「アイちゃん、好きな食べ物はなに？」のように話しかけてみてください。"
         }
       },
-      "isAvailableWorldwide": true,
+      "isAvailableWorldwide": false,
       "testingInstructions": "Sample Testing Instructions.",
       "category": "COMMUNICATION",
       "distributionCountries": [
