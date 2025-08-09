@@ -1,0 +1,48 @@
+{
+  "manifest": {
+    "manifestVersion": "1.0",
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "uri": "ask-custom-futaba-ai-default"
+        },
+        "interfaces": [
+          {
+            "type": "ALEXA_PRESENTATION_APL",
+            "supportedViewports": [
+              {
+                "mode": "HUB",
+                "shape": "RECTANGLE",
+                "minHeight": 100,
+                "maxHeight": 599,
+                "minWidth": 960,
+                "maxWidth": 1279
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "publishingInformation": {
+      "locales": {
+        "ja-JP": {
+          "summary": "AI美少女「双葉アイ」と会話ができます。",
+          "examplePhrases": [
+            "Alexa、双葉トークを開いて",
+            "Alexa、双葉トークでこんにちはと送信",
+            "アイちゃん、好きな食べ物はなに？",
+            "休日は何をしてる？アイちゃん"
+          ],
+          "name": "双葉トーク",
+          "description": "AI美少女「双葉アイ」と会話ができます。「Alexa、双葉トークを開いて」でスキルを開始してから、「アイちゃん、好きな食べ物はなに？」のように話しかけてみてください。"
+        }
+      },
+      "isAvailableWorldwide": false,
+      "testingInstructions": "「Alexa、双葉トークでこんにちはと送信」と言ってみてください。",
+      "category": "COMMUNICATION",
+      "distributionCountries": [
+        "JP"
+      ]
+    }
+  }
+}

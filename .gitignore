@@ -3,4 +3,5 @@
 lambda/.tsbuildInfo
 lambda/dist/
 lambda/node_modules/
+skill-package/skill.json
 test.env
