@@ -32,7 +32,8 @@ Mac OS あるいは Linux OS での導入を想定しています。
       2. 説明: `futaba-aiのgemini用APIキー`
       3. タイプ: `安全な文字列`を選択
       4. 値: 作成したGeminiのAPIキーを貼り付ける
-3. 
-
+3. 本リポジトリをGitでクローンし、ターミナルでリポジトリのディレクトリに入ります。
+4. `cp skill-package/skill.sample.json skill-package/skill.json` コマンドを実行し、スキルのメタデータファイルを作成します。
+5. `ask deploy` コマンドを実行し、スキルをデプロイします。
 
 ## 開発

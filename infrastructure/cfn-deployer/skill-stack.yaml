@@ -15,9 +15,6 @@ Parameters:
   AssetsBucketName:
     Type: String
     Default: ask-futaba-ai-assets
-  KmsKeyId:
-    Type: String
-    Default: a812586e-db19-4dd1-b838-8cf34623feb1
   GeminiApiKeyParameterName:
     Type: String
     Default: /alexa-skill/futaba-ai/gemini-api-key
@@ -57,7 +54,7 @@ Resources:
               - Effect: Allow
                 Action:
                   - kms:Decrypt
-                Resource: !Sub arn:aws:kms:*:*:key/${KmsKeyId}
+                Resource: !Sub arn:aws:kms:*:*:key/*
               - Effect: Allow
                 Action:
                   - ssm:GetParameter
