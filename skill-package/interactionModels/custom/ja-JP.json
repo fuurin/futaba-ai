@@ -38,7 +38,9 @@
                         "アイちゃん {message}",
                         "{message} アイちゃん",
                         "愛ちゃん {message}",
-                        "{message} 愛ちゃん"
+                        "{message} 愛ちゃん",
+                        "{message} と送って",
+                        "{message} と送信"
                     ]
                 },
                 {

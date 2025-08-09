@@ -27,7 +27,7 @@ export default {
     renderTalkAplIfSupported(handlerInput, talkContents)
 
     return handlerInput.responseBuilder
-      .speak(speechWithEmotion(BYE_SPEECH))
+      .speak(speechWithEmotion(BYE_SPEECH, "excited", "medium"))
       .getResponse()
   },
 }

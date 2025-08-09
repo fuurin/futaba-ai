@@ -101,9 +101,33 @@
                             ]
                           },
                           {
-                            "when": "${data.role == 'model'}",
+                            "when": "${data.role == 'model' && data.emotion == 'excited' && data.intensity == 'high'}",
                             "type": "Image",
-                            "source": "${properties.faceImageUrl}",
+                            "source": "${properties.faceExcitedHighImageUrl}",
+                            "width": "15vw",
+                            "borderRadius": "50dp",
+                            "paddingLeft": 10
+                          },
+                          {
+                            "when": "${data.role == 'model' && data.emotion == 'excited' && data.intensity == 'medium'}",
+                            "type": "Image",
+                            "source": "${properties.faceExcitedMediumImageUrl}",
+                            "width": "15vw",
+                            "borderRadius": "50dp",
+                            "paddingLeft": 10
+                          },
+                          {
+                            "when": "${data.role == 'model' && data.emotion == 'excited' && data.intensity == 'low'}",
+                            "type": "Image",
+                            "source": "${properties.faceExcitedLowImageUrl}",
+                            "width": "15vw",
+                            "borderRadius": "50dp",
+                            "paddingLeft": 10
+                          },
+                          {
+                            "when": "${data.role == 'model' && data.emotion == 'disappointed' }",
+                            "type": "Image",
+                            "source": "${properties.faceExcitedLowImageUrl}",
                             "width": "15vw",
                             "borderRadius": "50dp",
                             "paddingLeft": 10

@@ -1,6 +1,6 @@
 import type { HandlerInput } from "ask-sdk-core"
 import { AI_NAME } from "@/constants/ai"
-import { MESSAGE_SLOT_NAME } from "@/constants/alexa"
+import { MESSAGE_SLOT_NAME } from "@/constants/ask"
 import { TALK_CONTENTS_KEY } from "@/constants/sessionAttributeKeys"
 import { REPROMPT_SPEECH } from "@/constants/speeches"
 import { renderTalkAplIfSupported } from "@/modules/aplRenderer"
@@ -53,7 +53,7 @@ export default {
       talkContents,
       responseSchema,
     })) as TalkContentWithEmotionResponse
-    console.log(`AI response: ${aiResponse}`)
+    console.log(`AI response: ${JSON.stringify(aiResponse)}`)
 
     if (!aiResponse) {
       throw new Error("Failed to get AI response.")

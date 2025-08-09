@@ -29,7 +29,15 @@ export const renderTalkAplIfSupported = (
       talkContents: talkContents,
       backgroundImageUrl: s3Client.getSignedImageAssetUrl("background.jpg"),
       logoImageUrl: s3Client.getSignedImageAssetUrl("logo.png"),
-      faceImageUrl: s3Client.getSignedImageAssetUrl("face.jpg"),
+      faceExcitedHighImageUrl: s3Client.getSignedImageAssetUrl(
+        "face_excited_high.jpg",
+      ),
+      faceExcitedMediumImageUrl: s3Client.getSignedImageAssetUrl(
+        "face_excited_medium.jpg",
+      ),
+      faceExcitedLowImageUrl: s3Client.getSignedImageAssetUrl(
+        "face_excited_low.jpg",
+      ),
     },
   })
 }
