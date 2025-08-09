@@ -125,9 +125,25 @@
                             "paddingLeft": 10
                           },
                           {
-                            "when": "${data.role == 'model' && data.emotion == 'disappointed' }",
+                            "when": "${data.role == 'model' && data.emotion == 'disappointed' && data.intensity == 'high'}",
                             "type": "Image",
-                            "source": "${properties.faceExcitedLowImageUrl}",
+                            "source": "${properties.faceDisappointedHighImageUrl}",
+                            "width": "15vw",
+                            "borderRadius": "50dp",
+                            "paddingLeft": 10
+                          },
+                          {
+                            "when": "${data.role == 'model' && data.emotion == 'disappointed' && data.intensity == 'medium'}",
+                            "type": "Image",
+                            "source": "${properties.faceDisappointedMediumImageUrl}",
+                            "width": "15vw",
+                            "borderRadius": "50dp",
+                            "paddingLeft": 10
+                          },
+                          {
+                            "when": "${data.role == 'model' && data.emotion == 'disappointed' && data.intensity == 'low'}",
+                            "type": "Image",
+                            "source": "${properties.faceDisappointedLowImageUrl}",
                             "width": "15vw",
                             "borderRadius": "50dp",
                             "paddingLeft": 10

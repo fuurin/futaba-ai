@@ -12,11 +12,17 @@ const s3Client = new S3Client({
   presignedUrlExpireSeconds: S3_CONFIG.SIGNED_URL_EXPIRE_SECONDS,
 })
 
+function fileNameValueToUrl(keyFileNameMap: { [key: string]: string }) {
+  const result: { [key: string]: string } = {}
+  for (const [key, fileName] of Object.entries(keyFileNameMap)) {
+    result[key] = s3Client.getSignedImageAssetUrl(fileName)
+  }
+  return result
+}
+
 export const renderLaunchAplIfSupported = (handlerInput: HandlerInput) => {
   renderAplIfSupported(handlerInput, "launch", launchApl, {
-    properties: {
-      imageUrl: s3Client.getSignedImageAssetUrl("launch.jpg"),
-    },
+    properties: fileNameValueToUrl({ imageUrl: "launch.jpg" }),
   })
 }
 
@@ -26,18 +32,17 @@ export const renderTalkAplIfSupported = (
 ) => {
   renderAplIfSupported(handlerInput, "talk", talkApl, {
     properties: {
-      talkContents: talkContents,
-      backgroundImageUrl: s3Client.getSignedImageAssetUrl("background.jpg"),
-      logoImageUrl: s3Client.getSignedImageAssetUrl("logo.png"),
-      faceExcitedHighImageUrl: s3Client.getSignedImageAssetUrl(
-        "face_excited_high.jpg",
-      ),
-      faceExcitedMediumImageUrl: s3Client.getSignedImageAssetUrl(
-        "face_excited_medium.jpg",
-      ),
-      faceExcitedLowImageUrl: s3Client.getSignedImageAssetUrl(
-        "face_excited_low.jpg",
-      ),
+      talkContents,
+      ...fileNameValueToUrl({
+        backgroundImageUrl: "background.jpg",
+        logoImageUrl: "logo.png",
+        faceExcitedHighImageUrl: "face_excited_high.jpg",
+        faceExcitedMediumImageUrl: "face_excited_medium.jpg",
+        faceExcitedLowImageUrl: "face_excited_low.jpg",
+        faceDisappointedHighImageUrl: "face_disappointed_high.jpg",
+        faceDisappointedMediumImageUrl: "face_disappointed_medium.jpg",
+        faceDisappointedLowImageUrl: "face_disappointed_low.jpg",
+      }),
     },
   })
 }

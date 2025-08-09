@@ -23,7 +23,12 @@ export default {
       handlerInput,
       TALK_CONTENTS_KEY,
     ) || []) as TalkContentWithEmotion[]
-    talkContents.push({ role: aiRoleName, message: BYE_SPEECH })
+    talkContents.push({
+      role: aiRoleName,
+      message: BYE_SPEECH,
+      emotion: "excited",
+      intensity: "medium",
+    })
 
     // ディスプレイ表示に対応している場合は、aplに会話履歴を渡してやり取りを表示する
     renderTalkAplIfSupported(handlerInput, talkContents)
