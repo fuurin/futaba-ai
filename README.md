@@ -130,3 +130,8 @@ CloudFormationで作成されるもの
 これらを実行するには、まず`sample.test.env`をコピーし、`test.env`に名前を変え、中身に自身が取得したAPIキーの内容を設定してください。  
 その後、`npx ts-node -r tsconfig-paths/register tests/utils/gemini_test.ts` のようにコマンドを実行することで、Gemini・Groqとの連携動作が確認できます。  
 
+### 便利なサイト
+- [音声履歴を確認](https://www.amazon.co.jp/alexa-privacy/apd/rvh)ページ
+  - Alexaへの音声入力がどのようなものであったのか確認できます。
+- [新しい視覚応答を作成](https://developer.amazon.com/alexa/console/ask/displays/#/resource/)ページ
+  - 上記ページの「空のドキュメント」ボタンから、[APL(Alexa Presentation Language)](https://developer.amazon.com/ja-JP/docs/alexa/alexa-presentation-language/apl-document.html)のコードに対するプレビュー画面を開けます。
