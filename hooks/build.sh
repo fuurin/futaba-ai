@@ -15,7 +15,7 @@ zip -q -r ./dist/build.zip dist/index.js package.json -x "*.DS_Store"
 # zipファイルを作成してもDeploy Skill Infrastructureフェーズで反映してくれないことがあるので、直接更新する
 cp ./dist/build.zip ../.ask/lambda/dist/build.zip
 
-echo "Build completed. Output file: lambda/deploy/build.zip"
+echo "Build completed. Output file: lambda/dist/build.zip"
 
 $(dirname "$0")/../hooks/s3_assets_sync.sh
 
